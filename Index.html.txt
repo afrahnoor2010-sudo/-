@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pink Perfume</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#fff5f8;
+direction:rtl;
+}
+
+/* شاشة تحميل */
+#loader{
+position:fixed;
+width:100%;
+height:100%;
+background:#ff9bb3;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+z-index:99;
+}
+
+/* الهيدر */
+.header{
+background:#ff9bb3;
+color:white;
+text-align:center;
+padding:18px;
+font-size:22px;
+font-weight:bold;
+border-bottom-left-radius:25px;
+border-bottom-right-radius:25px;
+}
+
+.cart{
+position:absolute;
+top:15px;
+left:15px;
+background:white;
+color:#ff6f91;
+padding:5px 10px;
+border-radius:15px;
+font-size:14px;
+}
+
+/* المنتجات */
+.products{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:18px;
+padding:20px;
+}
+
+.card{
+background:white;
+width:150px;
+border-radius:20px;
+padding:12px;
+text-align:center;
+box-shadow:0 4px 10px rgba(0,0,0,0.08);
+position:relative;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.heart{
+position:absolute;
+top:8px;
+left:10px;
+font-size:20px;
+cursor:pointer;
+color:#ccc;
+}
+
+.img{
+width:90px;
+height:90px;
+margin:auto;
+border-radius:50%;
+background:#ffdce6;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-bottom:10px;
+}
+
+button{
+background:#ff9bb3;
+border:none;
+color:white;
+padding:7px 12px;
+border-radius:15px;
+margin-top:6px;
+font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">🌸 Pink Perfume</div>
+
+<div class="header">
+Pink Perfume
+<span class="cart">🛒 <span id="count">0</span></span>
+</div>
+
+<div class="products">
+
+<div class="card">
+<div class="heart" onclick="like(this)">♡</div>
+<div class="img">Perfume</div>
+<h4>Sweet Pink</h4>
+<p>110 ريال</p>
+<button onclick="add()">أضف</button>
+</div>
+
+<div class="card">
+<div class="heart" onclick="like(this)">♡</div>
+<div class="img">Perfume</div>
+<h4>Baby Rose</h4>
+<p>95 ريال</p>
+<button onclick="add()">أضف</button>
+</div>
+
+<div class="card">
+<div class="heart" onclick="like(this)">♡</div>
+<div class="img">Perfume</div>
+<h4>Cherry Kiss</h4>
+<p>140 ريال</p>
+<button onclick="add()">أضف</button>
+</div>
+
+</div>
+
+<script>
+
+/* شاشة التحميل */
+setTimeout(()=>{
+document.getElementById("loader").style.display="none";
+},1500);
+
+let cart=0;
+
+function add(){
+cart++;
+document.getElementById("count").innerText=cart;
+}
+
+/* قلب المفضلة */
+function like(el){
+if(el.style.color=="rgb(255, 111, 145)"){
+el.style.color="#ccc";
+el.innerHTML="♡";
+}else{
+el.style.color="#ff6f91";
+el.innerHTML="♥";
+}
+}
+
+</script>
+
+</body>
+</html>
